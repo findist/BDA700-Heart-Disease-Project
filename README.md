@@ -10,7 +10,7 @@ Machine Learning Classification Application deployed using Streamlit Community C
 
 The app predicts whether a patient is likely to have heart disease from 13 clinical features, using a model trained on the **UCI Heart Disease dataset (Cleveland cohort)**.
 
-**Live app:** https://bda700-heart-disease-project-bzysdvx6wqyewxw5tyjtc3.streamlit.app/
+**Live app:** https://bda700-heart-disease.streamlit.app/
 
 ## Run locally
 
