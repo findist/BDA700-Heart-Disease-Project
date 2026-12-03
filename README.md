@@ -1,10 +1,16 @@
-# Classification App — Heart Disease Risk Predictor
+# Classification App - Heart Disease Risk Predictor
+
+**Course:** BDA700 - Health Analytics
+
+**Project:** Milestone 2 - Machine Learning Classification App
+
+**Group Members:** Mikhail Barabash, Daniyal Aisin
 
 Machine Learning Classification Application deployed using Streamlit Community Cloud.
 
 The app predicts whether a patient is likely to have heart disease from 13 clinical features, using a model trained on the **UCI Heart Disease dataset (Cleveland cohort)**.
 
-**Live app:** https://your-app-name.streamlit.app <!-- replace with your Streamlit URL after deployment -->
+**Live app:** https://bda700-heart-disease-project-bzysdvx6wqyewxw5tyjtc3.streamlit.app/
 
 ## Run locally
 
@@ -16,7 +22,7 @@ streamlit run classification_app.py
 ## Repository structure
 
 ```
-classification-project/
+BDA700-Heart-Disease-Project/
 │
 ├── classification_app.py           # Streamlit app (user inputs, Predict button, prediction)
 ├── classification_model.joblib     # Trained scikit-learn pipeline
@@ -33,7 +39,7 @@ classification-project/
 |---|---|
 | Dataset | UCI Heart Disease, Cleveland cohort (304 patients) |
 | Target | `num > 0` → 1 = heart disease, 0 = no heart disease |
-| Features | age, sex, chest pain type, resting blood pressure, cholesterol, fasting blood sugar, resting ECG, max heart rate, exercise angina, ST depression, ST slope, major vessels, thalassemia |
+| Features | age, sex, chest pain type, resting blood pressure, cholesterol, fasting blood sugar, resting ECG, max heart rate, exercise angina, ST depression, ST slope, major vessels, thallium stress test result |
 | Preprocessing | Median / most-frequent imputation, standard scaling, one-hot encoding (inside a scikit-learn `Pipeline`) |
 | Model | Random Forest (selected over Logistic Regression with 5-fold cross-validation) |
 
@@ -45,4 +51,4 @@ classification-project/
 2. Click **Predict**.
 3. The app shows the predicted class and the estimated probability of heart disease.
 
-> For educational purposes only — not a medical diagnostic tool.
+> For educational purposes only - not a medical diagnostic tool.
