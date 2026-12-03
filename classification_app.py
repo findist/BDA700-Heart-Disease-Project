@@ -1,13 +1,3 @@
-"""
-Heart Disease Risk Predictor - Streamlit app (Milestone 2, Part B)
-
-Loads the trained scikit-learn pipeline (classification_model.joblib) and
-predicts whether a patient is likely to have heart disease from 13 clinical
-features of the UCI Heart Disease (Cleveland) dataset.
-
-Run locally:  streamlit run classification_app.py
-"""
-
 import json
 from pathlib import Path
 
@@ -18,22 +8,18 @@ import streamlit as st
 BASE_DIR = Path(__file__).parent
 MODEL_PATH = BASE_DIR / "classification_model.joblib"
 METRICS_PATH = BASE_DIR / "model_metrics.json"
-
 st.set_page_config(page_title="Heart Disease Risk Predictor", page_icon="🫀", layout="wide")
 
-
-# ---------------------------------------------------------------- load model
+# load model
 @st.cache_resource
 def load_model():
     return joblib.load(MODEL_PATH)
-
 
 @st.cache_data
 def load_metrics():
     if METRICS_PATH.exists():
         return json.loads(METRICS_PATH.read_text())
     return None
-
 
 model = load_model()
 metrics = load_metrics()
@@ -56,10 +42,10 @@ SLOPE = {"Upsloping": "upsloping", "Flat": "flat", "Downsloping": "downsloping"}
 THAL = {
     "Normal": "normal",
     "Fixed defect": "fixed defect",
-    "Reversible defect": "reversable defect",  # spelling as in the dataset
+    "Reversible defect": "reversable defect", # spelling as in the dataset
 }
 
-# ---------------------------------------------------------------- header
+# header
 st.title("🫀 Heart Disease Risk Predictor")
 st.markdown(
     "This app uses a machine learning model trained on the **UCI Heart Disease "
@@ -77,7 +63,7 @@ Default values are typical values from the dataset, so you can also click **Pred
 """
     )
 
-# ---------------------------------------------------------------- inputs
+# inputs
 with st.form("patient_form"):
     col1, col2, col3 = st.columns(3, gap="large")
 
@@ -125,13 +111,13 @@ with st.form("patient_form"):
             help="Number of major blood vessels (0-3) visible on fluoroscopy.",
         )
         thal = st.selectbox(
-            "Thalassemia test result", list(THAL),
+            "Thallium stress test result", list(THAL),
             help="Result of the thallium stress test.",
         )
 
     submitted = st.form_submit_button("🔍 Predict", type="primary", width="stretch")
 
-# ---------------------------------------------------------------- prediction
+# prediction
 if submitted:
     patient = pd.DataFrame([{
         "age": age,
@@ -173,7 +159,7 @@ if submitted:
     with st.expander("See the values sent to the model"):
         st.dataframe(patient.T.astype(str).rename(columns={0: "value"}), width="stretch")
 
-# ---------------------------------------------------------------- about
+# about
 st.divider()
 with st.expander("📊 About the model"):
     if metrics:
