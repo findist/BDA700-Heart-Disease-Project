@@ -24,13 +24,13 @@ streamlit run classification_app.py
 ```
 BDA700-Heart-Disease-Project/
 │
-├── classification_app.py           # Streamlit app (user inputs, Predict button, prediction)
-├── classification_model.joblib     # Trained scikit-learn pipeline
-├── requirements.txt                # Packages needed to run / deploy the app
+├── classification_app.py # Streamlit app (user inputs, Predict button, prediction)
+├── classification_model.joblib # Trained scikit-learn pipeline
+├── requirements.txt # Packages needed to run / deploy the app
 ├── README.md
-├── model_metrics.json              # Test-set metrics shown in the app (optional)
-├── heart_disease_model_training.ipynb  # Notebook: data prep, training, evaluation, saving the model
-└── heart_disease_uci.csv           # Dataset used by the notebook
+├── model_metrics.json # Test-set metrics shown in the app (optional)
+├── heart_disease_model_training.ipynb # Notebook: data prep, training, evaluation, saving the model
+└── heart_disease_uci.csv # Dataset used by the notebook
 ```
 
 ## Model
